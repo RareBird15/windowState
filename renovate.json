@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "America/Chicago",
+  "schedule": [
+    "before 5am on the first day of the month"
+  ],
+  "dependencyDashboard": true,
+  "separateMajorMinor": true,
+  "prConcurrentLimit": 5,
+  "automerge": false,
+  "packageRules": [
+    {
+      "description": "Minor and patch tooling/GitHub Actions updates: grouped, manual merge",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "minor and patch updates",
+      "automerge": false
+    },
+    {
+      "description": "Major updates: always separate and manual",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Python must stay below 3.14 for NVDA add-on compatibility",
+      "matchPackageNames": [
+        "python",
+        "cpython"
+      ],
+      "allowedVersions": "<3.14"
+    }
+  ]
+}
